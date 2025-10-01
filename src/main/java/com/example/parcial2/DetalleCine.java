@@ -2,6 +2,8 @@ package com.example.parcial2;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
+import java.util.Optional;
+
 @Entity
 @Table(name = "detalles_cine")
 public class DetalleCine {
@@ -70,4 +72,5 @@ public class DetalleCine {
     public void setCine(Cine cine) {
         this.cine = cine;
     }
+
 }

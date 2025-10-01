@@ -9,5 +9,4 @@ import org.mapstruct.factory.Mappers;
 @Mapper(componentModel = "spring")
 public interface CineMapper {
     Cine nuevoCineDtoACine (NuevoCineDTO nuevoCine);
-    Cine actualizarCineDtoACine (ActualizarCineDTO actualizarCine);
 }

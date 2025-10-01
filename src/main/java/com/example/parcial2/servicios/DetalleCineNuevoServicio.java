@@ -8,28 +8,31 @@ import com.example.parcial2.repositorios.ICineRepositorio;
 import com.example.parcial2.repositorios.IDetalleCineRepositorio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-//PROFESOR.. DEBI PEDIR AYUDA A LA IA
-//NO SABIA COMO DEFINIR LA CLAVES FORANEAS PARA RELACIONAR DETALLESCINE CON CINE
+
+import java.util.Optional;
+
 @Service
 public class DetalleCineNuevoServicio {
-    private final IDetalleCineRepositorio detalleCineRepositorio;
-    private final ICineRepositorio cineRepositorio;
-    private final DetalleCineMapper detalleCineMapper;
-
     @Autowired
-    public DetalleCineNuevoServicio(IDetalleCineRepositorio detalleCineRepositorio, ICineRepositorio cineRepositorio, DetalleCineMapper detalleCineMapper) {
-        this.detalleCineRepositorio = detalleCineRepositorio;
-        this.cineRepositorio = cineRepositorio;
-        this.detalleCineMapper = detalleCineMapper;
-    }
-
-    public DetalleCine guardarDetalle (NuevoDetalleDTO nuevoDetalleDTO){
-        Cine cine = cineRepositorio.findById(nuevoDetalleDTO.getCineId())
-                .orElseThrow(() -> new RuntimeException("Cine no encontrado con id: " + nuevoDetalleDTO.getCineId()));
-
-        DetalleCine detalleCine = detalleCineMapper.nuevodetalleCineDtoAdetalleCine(nuevoDetalleDTO);
-        detalleCine.setCine(cine);
-        return detalleCineRepositorio.save(detalleCine);
+    private IDetalleCineRepositorio detalleCineRepositorio;
+    @Autowired
+    private ICineRepositorio cineRepositorio;
+    @Autowired
+    private DetalleCineMapper detalleCineMapper;
+    public String guardarDetalle(NuevoDetalleDTO nuevoDetalleDTO){
+        try {
+            DetalleCine detalleCine = detalleCineMapper.nuevodetalleCineDtoAdetalleCine(nuevoDetalleDTO);
+            Optional<Cine> cineOptional = cineRepositorio.findById(nuevoDetalleDTO.getCineId());
+            if (cineOptional.isPresent()){
+                detalleCine.setCine(cineOptional.get());
+                detalleCineRepositorio.save(detalleCine);
+                return "Detalle de cine guardado correctamente";
+            }else{
+                return "NO se encontro un cine con ID" + nuevoDetalleDTO.getCineId();
+            }
+        }catch (Exception error){
+            return "Error al guardar el detalle del cine: "+ error.getMessage();
+        }
     }
 
 }

@@ -21,37 +21,31 @@ public class Parcial2Application {
 		//PROFESOR.. ACA CONFIESO QUE TOCO PEDIR AYUDA A UN AMIGO IA
 		//NO SUPE COMO EJECUTAR LOS INGRESOS DE DATOS
 		//Obtener beans de los servicios
-		CineServicio cineServicio = context.getBean(CineServicio.class);
-		DetalleCineNuevoServicio detalleCineNuevoServicio = context.getBean(DetalleCineNuevoServicio.class);
-		SalaServicio salaServicio = context.getBean(SalaServicio.class);
-
-		// 1. Crear y guardar un cine
+	CineServicio cineServicio = context.getBean(CineServicio.class);
+	DetalleCineNuevoServicio detalleServicio = context.getBean(DetalleCineNuevoServicio.class);
+	SalaServicio salaServicio = context.getBean(SalaServicio.class);
+	//crear y guardar un cine
 		NuevoCineDTO nuevoCine = new NuevoCineDTO();
-		nuevoCine.setNombre("Cine Royal");
-		nuevoCine.setNit("123456789");
-
-		Cine cineGuardado = cineServicio.guadarCine(nuevoCine);
-		Long cineId = cineGuardado.getId();
-		System.out.println("✅ Cine guardado con ID: " + cineId);
-
-		// 2. Crear y guardar detalle del cine con cineId
+		nuevoCine.setNombre("Procinal");
+		nuevoCine.setNit("12345-9");
+	//Guardar y obtener el ID generado
+		Long cineId = cineServicio.crearCineYRetornarId(nuevoCine);
+		System.out.println("Cine guardado con ID"+ cineId);
+	//Crear y guardar detalle cine
 		NuevoDetalleDTO nuevoDetalle = new NuevoDetalleDTO();
-		nuevoDetalle.setDireccion("Av. Siempre Viva 123");
-		nuevoDetalle.setCiudad("Springfield");
-		nuevoDetalle.setTelefono("555-1234");
+		nuevoDetalle.setDireccion("Mayorca C.C");
+		nuevoDetalle.setCiudad("Sabaneta");
+		nuevoDetalle.setTelefono("3012345697");
 		nuevoDetalle.setCineId(cineId);
-
-		DetalleCine detalleGuardado = detalleCineNuevoServicio.guardarDetalle(nuevoDetalle);
-		System.out.println("✅ DetalleCine guardado con ID: " + detalleGuardado.getId());
-
-		// 3. Crear y guardar una sala asociada al mismo cine
+		String resultadoDetalle = detalleServicio.guardarDetalle(nuevoDetalle);
+		System.out.println(resultadoDetalle);
+	//Crear y guardar detalle Sala
 		NuevaSalaDTO nuevaSala = new NuevaSalaDTO();
 		nuevaSala.setNombre("Sala 1");
-		nuevaSala.setCapacidad(100);
-		nuevaSala.setTipo(EtipoSala.IMAX); // Asegúrate de que el enum esté bien definido
+		nuevaSala.setCapacidad(150);
+		nuevaSala.setTipo(EtipoSala.IMAX);
 		nuevaSala.setCineId(cineId);
-
-		Sala salaGuardada = salaServicio.guardarSala(nuevaSala);
-		System.out.println("✅ Sala guardada con ID: " + salaGuardada.getId());
-	}
+		String resultadoSala = salaServicio.guardarSala(nuevaSala);
+		System.out.println(resultadoSala);
+    }
 }
